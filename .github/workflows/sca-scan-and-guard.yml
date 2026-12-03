@@ -25,7 +25,7 @@ jobs:
       statuses: write
       checks: write
       pull-requests: write
-    uses: SolaceDev/solace-public-workflows/.github/workflows/sca-scan-and-guard.yaml@86109e4776dd72fc5ad74610deccc481ec752111 # main
+    uses: SolaceDev/solace-public-workflows/.github/workflows/sca-scan-and-guard.yaml@8b6f46ae60cd93ed9f192a5018d3d6490e8f83c7 # main
     secrets:
       FOSSA_API_KEY: ${{ secrets.FOSSA_API_KEY }}
 
@@ -83,7 +83,7 @@ jobs:
           aws-region: us-east-1
 
       - name: Update solace-cloud-manifest
-        uses: SolaceDev/solace-public-workflows/.github/actions/cicd-helper@86109e4776dd72fc5ad74610deccc481ec752111 # main
+        uses: SolaceDev/solace-public-workflows/.github/actions/cicd-helper@8b6f46ae60cd93ed9f192a5018d3d6490e8f83c7 # main
         with:
           rc_step: add_item_from_json_to_dynamodb_table
           ddb_table_name: solace-cloud-manifest
