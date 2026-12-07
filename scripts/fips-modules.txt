@@ -1,0 +1,32 @@
+# Modules built into the FIPS-capable provider (linux/amd64), checked by scripts/check-fips-binary.sh.
+# One module path per line, without a version, then a note on what it's for.
+# Adding a module here is the decision that it does no cryptography: see "Dependencies and the FIPS-capable build" in CONTRIBUTING.md.
+github.com/fatih/color  # coloured log output, used by go-hclog
+github.com/golang/protobuf  # older protobuf API, used by the plugin protocol
+github.com/hashicorp/go-cleanhttp  # HTTP client defaults, used by go-retryablehttp
+github.com/hashicorp/go-hclog  # logging, used by go-plugin and terraform-plugin-log
+github.com/hashicorp/go-plugin  # runs the provider as a Terraform plugin
+github.com/hashicorp/go-retryablehttp  # SEMP HTTP client with retries
+github.com/hashicorp/go-uuid  # random IDs from crypto/rand, used by terraform-plugin-framework
+github.com/hashicorp/go-version  # broker and SEMP version comparison
+github.com/hashicorp/terraform-plugin-framework  # provider framework
+github.com/hashicorp/terraform-plugin-framework-validators  # schema validators
+github.com/hashicorp/terraform-plugin-go  # Terraform plugin protocol
+github.com/hashicorp/terraform-plugin-log  # provider logging
+github.com/hashicorp/terraform-registry-address  # provider address parsing, used by terraform-plugin-go
+github.com/hashicorp/terraform-svchost  # host name parsing, used by terraform-registry-address
+github.com/hashicorp/yamux  # connection multiplexing, used by go-plugin
+github.com/mattn/go-colorable  # coloured terminal output on Windows, used by fatih/color
+github.com/mattn/go-isatty  # terminal detection, used by go-hclog
+github.com/mitchellh/go-testing-interface  # testing.T interface, used by go-plugin
+github.com/oklog/run  # goroutine lifecycle, used by go-plugin
+github.com/spf13/cobra  # generate CLI commands
+github.com/spf13/pflag  # generate CLI flags, used by cobra
+github.com/vmihailenco/msgpack/v5  # MessagePack encoding of Terraform values
+github.com/vmihailenco/tagparser/v2  # struct tag parsing, used by msgpack
+golang.org/x/net  # HTTP/2, used by gRPC
+golang.org/x/sys  # operating system calls
+golang.org/x/text  # Unicode handling, used by golang.org/x/net
+google.golang.org/genproto/googleapis/rpc  # gRPC status types
+google.golang.org/grpc  # plugin protocol transport
+google.golang.org/protobuf  # protobuf encoding for the plugin protocol
