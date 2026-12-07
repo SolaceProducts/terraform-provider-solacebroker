@@ -30,3 +30,4 @@ golang.org/x/text  # Unicode handling, used by golang.org/x/net
 google.golang.org/genproto/googleapis/rpc  # gRPC status types
 google.golang.org/grpc  # plugin protocol transport
 google.golang.org/protobuf  # protobuf encoding for the plugin protocol
+github.com/example/not-in-binary  # DO NOT MERGE: CI evidence for DATAGO-164921
