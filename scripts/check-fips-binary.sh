@@ -17,7 +17,7 @@ crypto=$(grep crypto <<< "$deps" || true)
 
 # Each module in the binary must be listed, so a new one is a reviewed decision. A dep line keeps the original path of a replaced module.
 have=$(awk '$1 == "dep" {print $2}' <<< "$info" | sort)
-listed=$(awk '!/^#/ && NF {print $1}' scripts/fips-modules.txt | sort -u)
+listed=$(awk '{sub(/#.*/, "")} NF {print $1}' scripts/fips-modules.txt | sort -u)
 added=$(comm -23 <(echo "$have") <(echo "$listed"))
 dropped=$(comm -13 <(echo "$have") <(echo "$listed"))
 rule='see "Dependencies and the FIPS-Capable Build" in CONTRIBUTING.md'

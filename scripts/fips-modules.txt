@@ -1,6 +1,6 @@
 # Modules built into the FIPS-capable provider (linux/amd64), checked by scripts/check-fips-binary.sh.
 # One module path per line, without a version, then a note on what it's for.
-# Adding a module here is the decision that it does no cryptography: see "Dependencies and the FIPS-capable build" in CONTRIBUTING.md.
+# Adding a module here is the decision that it does no cryptography: see "Dependencies and the FIPS-Capable Build" in CONTRIBUTING.md.
 github.com/fatih/color  # coloured log output, used by go-hclog
 github.com/golang/protobuf  # older protobuf API, used by the plugin protocol
 github.com/hashicorp/go-cleanhttp  # HTTP client defaults, used by go-retryablehttp

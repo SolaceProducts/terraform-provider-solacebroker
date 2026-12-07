@@ -7,4 +7,4 @@ Jira: SOL-XXXXXX
 
 ## Checklist
 
-- [ ] If `go.mod` changed: any module new to the provider binary was checked for cryptography (see [CONTRIBUTING](https://github.com/SolaceProducts/terraform-provider-solacebroker/blob/main/CONTRIBUTING.md#fips-dependencies)).
+- [ ] If `go.mod` changed: any module added to or updated in the provider binary was checked for cryptography (see [CONTRIBUTING](https://github.com/SolaceProducts/terraform-provider-solacebroker/blob/main/CONTRIBUTING.md#fips-dependencies)).
