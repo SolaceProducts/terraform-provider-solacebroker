@@ -108,6 +108,12 @@ When fixing an existing issue, use the [commit message keywords](https://help.gi
 
 That's it! Thank you for your contribution!
 
+### <a name="fips-dependencies"></a> Dependencies and the FIPS-Capable Build
+
+The FIPS-capable provider must do all its cryptography through Go's standard library, which uses the validated Go Cryptographic Module. When a change adds a Go module to the provider binary (not test-only), or updates one, check whether it implements cryptography itself: ciphers, hashes, signatures, key exchange, TLS or SSH, random-number generation, or key derivation. Examples of such modules include `golang.org/x/crypto`, `github.com/cloudflare/circl`, `github.com/google/s2a-go`, and `github.com/go-jose/go-jose`. A module can implement cryptography even if its path doesn't contain "crypto". If a module implements cryptography, raise it on the PR; don't accept it silently because CI passes. Adding a module to `scripts/fips-modules.txt` is the decision point: say in the PR why the new module doesn't implement cryptography.
+
+The `scripts/check-fips-binary.sh` script runs on every PR and fails when the FIPS-capable binary has a module that isn't in `scripts/fips-modules.txt`, or no longer has one that is. Updates that keep the module path don't change the list; a new major version, such as `/v5` to `/v6`, changes the path. Run `make build-fips` to run the check locally.
+
 ## <a name="releasing"></a> Releasing (maintainers)
 
 The software provider ([terraform-provider-solacebroker](https://github.com/SolaceProducts/terraform-provider-solacebroker)) and the appliance provider ([terraform-provider-solacebrokerappliance](https://github.com/SolaceProducts/terraform-provider-solacebrokerappliance)) are released together, at the same version and from the same event broker build. Do each step in both repositories.
@@ -131,7 +137,7 @@ Run `make refresh-third-party-licenses`, review the diff, and commit it in a PR.
 - Run the **Release** workflow from the Actions tab on `main`, with **dry-run** ticked first: it tests and builds the zips and `SHA256SUMS` without tagging, signing, or publishing. Then run it again with dry-run unticked. A dry-run can also run on another branch, to try a release change before it reaches `main`.
 - In this repository, each release also includes a FIPS-capable zip, `terraform-provider-solacebroker_fips_X.Y.Z_linux_amd64.zip`. The same signed `SHA256SUMS` lists it, and it goes in the GitHub release, not the Terraform Registry.
 - Before you release, check that the Cryptographic Module Validation Program (CMVP) certificate #5247 for the Go Cryptographic Module is still active. If it isn't, stop and raise it with the team before you release.
-- The release stops before it creates the tag if `scripts/check-fips-binary.sh` finds a problem with the FIPS-capable binary. If `govulncheck` reports a vulnerability, open a PR that updates Go in `go.mod` to the latest patch release or updates the module that `govulncheck` names, then release.
+- The release stops before it creates the tag if `scripts/check-fips-binary.sh` finds a problem with the FIPS-capable binary. If `govulncheck` reports a vulnerability, open a PR that updates Go in `go.mod` to the latest patch release or updates the module that `govulncheck` names, then release. If the binary's modules don't match `scripts/fips-modules.txt`, see [Dependencies and the FIPS-Capable Build](#fips-dependencies).
 - The release job waits for approval in the `release` environment. Ask another member of `dax-developers`: you can't approve your own run.
 - Never push a `v*` tag by hand. It releases nothing, and the Release run for that version is then refused; `v*` tags can't be deleted without an admin turning off the `release-tags` ruleset. If a release fails after creating its tag, use **Re-run failed jobs** on that run.
 - The GitHub release is published with an empty description. Add the release notes straight away, following the previous release's: the line `Release vX.Y.Z of the ... Provider. Generated from the SEMP API spec of broker version <build>.`, then **Features**, **Fixes**, **Security** and **Misc** as needed. The notes are public: no internal links or ticket keys.
