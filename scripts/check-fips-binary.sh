@@ -20,7 +20,7 @@ have=$(awk '$1 == "dep" {print $2}' <<< "$info" | sort)
 listed=$(awk '!/^#/ && NF {print $1}' scripts/fips-modules.txt | sort -u)
 added=$(comm -23 <(echo "$have") <(echo "$listed"))
 dropped=$(comm -13 <(echo "$have") <(echo "$listed"))
-rule='see "Dependencies and the FIPS-capable build" in CONTRIBUTING.md'
+rule='see "Dependencies and the FIPS-Capable Build" in CONTRIBUTING.md'
 [ -z "$added" ] || echo "modules in the FIPS build but not in scripts/fips-modules.txt: ${added//$'\n'/ }. Check each one for crypto ($rule), then list it." >&2
 [ -z "$dropped" ] || echo "modules in scripts/fips-modules.txt but no longer in the FIPS build: ${dropped//$'\n'/ }. Remove them from the list." >&2
 [ -z "$added$dropped" ] || exit 1
