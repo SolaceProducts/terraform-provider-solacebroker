@@ -16,3 +16,5 @@ test
 vendor
 reports
 CLAUDE.md
+!/CLAUDE.md
+CLAUDE.local.md

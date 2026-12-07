@@ -108,6 +108,12 @@ When fixing an existing issue, use the [commit message keywords](https://help.gi
 
 That's it! Thank you for your contribution!
 
+### <a name="fips-dependencies"></a> Dependencies and the FIPS-Capable Build
+
+The FIPS-capable provider must do all its cryptography through Go's standard library, which uses the validated Go Cryptographic Module. When a change adds a Go module to the provider binary (not test-only), or updates one, check whether it implements cryptography itself: ciphers, hashes, signatures, key exchange, TLS or SSH, random-number generation, or key derivation. Examples of such modules include `golang.org/x/crypto`, `github.com/cloudflare/circl`, `github.com/google/s2a-go`, and `github.com/go-jose/go-jose`. A module can implement cryptography even if its path doesn't contain "crypto". If a module implements cryptography, raise it on the PR; don't accept it silently because CI passes. Adding a module to `scripts/fips-modules.txt` is the decision point: say in the PR why the new module doesn't implement cryptography.
+
+The `scripts/check-fips-binary.sh` script runs on every PR and fails when the FIPS-capable binary has a module that isn't in `scripts/fips-modules.txt`, or no longer has one that is. Version-only updates don't change the list.
+
 ## <a name="releasing"></a> Releasing (maintainers)
 
 The software provider ([terraform-provider-solacebroker](https://github.com/SolaceProducts/terraform-provider-solacebroker)) and the appliance provider ([terraform-provider-solacebrokerappliance](https://github.com/SolaceProducts/terraform-provider-solacebrokerappliance)) are released together, at the same version and from the same event broker build. Do each step in both repositories.
