@@ -60,6 +60,7 @@ sed -n "/^$texts_heading\$/,\$p" "$inventory" > "$tmp/texts"
     title="$path-$version"
     echo "$title"
     printf '%*s\n' "${#title}" '' | tr ' ' -
+    # scripts/fips-inventory.sh reads this line two lines below the title: change both together.
     echo "Licensed under $names"
     copyright=$(cat "$dir"/LICENSE* "$dir"/COPYING* 2> /dev/null \
       | grep -E '^[[:space:]]*Copyright ' | grep -vE '\[yyyy\]|<year>|\{yyyy\}' \

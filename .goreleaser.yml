@@ -43,6 +43,8 @@ builds:
   ldflags: *ldflags
   goos:
     - linux
+  # shortcut: the inventory name in the post hook below has no os/arch, so this build has one target. Add
+  # {{ .Os }}_{{ .Arch }} to that name before adding a target, or the hooks overwrite each other's inventory.
   goarch:
     - amd64
   binary: *binary

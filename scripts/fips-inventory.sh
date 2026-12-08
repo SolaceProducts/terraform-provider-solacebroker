@@ -31,7 +31,15 @@ trap 'rm -f "$out.tmp"' EXIT
   echo "| Cryptographic module | Go Cryptographic Module v1.0.0, a Federal Information Processing Standards (FIPS) 140-3 validated module |"
   echo "| Cryptographic Module Validation Program (CMVP) certificate | [#5247](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5247) |"
   for k in GOFIPS140 DefaultGODEBUG CGO_ENABLED GOOS GOARCH vcs.revision vcs.modified; do
-    echo "| \`$k\` | \`$(build "$k")\` |"
+    value=$(build "$k")
+    if [ -n "$value" ]; then
+      value="\`$value\`"
+    else
+      echo "$bin has no $k build setting" >&2
+      [ "$snapshot" = true ] || exit 1
+      value="Not set"
+    fi
+    echo "| \`$k\` | $value |"
   done
   echo
   echo "## Third-Party Modules"
