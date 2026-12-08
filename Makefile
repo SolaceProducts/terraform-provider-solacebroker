@@ -42,7 +42,7 @@ build: dep ## Build the binary file
 
 # goreleaser v1.26.2, as in provider-release.yml, doesn't compile with go.mod's Go. Only the tool uses the older Go.
 .PHONY:
-build-fips: ## Build and check the FIPS snapshot binary into dist/fips_linux_amd64_v1/
+build-fips: ## Build and check the FIPS snapshot binary into dist/fips_linux_amd64_v1/, and its inventory into dist/
 	@GOTOOLCHAIN=go1.24.13 GOBIN=$(CURDIR)/bin go install github.com/goreleaser/goreleaser@v1.26.2
 	@bin/goreleaser build --snapshot --clean --id fips
 

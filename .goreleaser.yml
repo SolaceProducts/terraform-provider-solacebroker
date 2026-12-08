@@ -51,6 +51,8 @@ builds:
     post:
       - cmd: scripts/check-fips-binary.sh "{{ .Path }}"
         output: true
+      - cmd: scripts/fips-inventory.sh "{{ .Path }}" "dist/{{ .ProjectName }}_fips_{{ .Version }}_inventory.md" "{{ .IsSnapshot }}"
+        output: true
 archives:
 - format: zip
   builds:
@@ -72,6 +74,7 @@ checksum:
   extra_files:
     - glob: 'terraform-registry-manifest.json'
       name_template: '{{ .ProjectName }}_{{ .Version }}_manifest.json'
+    - glob: &fips_inventory 'dist/{{ .ProjectName }}_fips_{{ .Version }}_inventory.md'
   name_template: '{{ .ProjectName }}_{{ .Version }}_SHA256SUMS'
   algorithm: sha256
 signs:
@@ -90,6 +93,7 @@ release:
   extra_files:
     - glob: 'terraform-registry-manifest.json'
       name_template: '{{ .ProjectName }}_{{ .Version }}_manifest.json'
+    - glob: *fips_inventory
   # If you want to manually examine the release before its live, uncomment this line:
   # draft: true
 changelog:

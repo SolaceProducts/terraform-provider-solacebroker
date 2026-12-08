@@ -88,12 +88,13 @@ jobs:
         with:
           version: 'v1.26.2'
           args: release --clean --skip=publish,sign
-      - name: Check the binary reports the version and SHA256SUMS lists the FIPS zip
+      - name: Check the binary reports the version and SHA256SUMS lists the FIPS zip and inventory
         env:
           VERSION: ${{ inputs.version }}
         run: |
           dist/terraform-provider-solacebroker_linux_amd64_v1/terraform-provider-solacebroker_v"$VERSION" version | grep -F "version: $VERSION,"
           grep -F "  terraform-provider-solacebroker_fips_${VERSION}_linux_amd64.zip" dist/terraform-provider-solacebroker_"$VERSION"_SHA256SUMS
+          grep -F "  terraform-provider-solacebroker_fips_${VERSION}_inventory.md" dist/terraform-provider-solacebroker_"$VERSION"_SHA256SUMS
 
   release:
     if: ${{ !inputs.dry-run }}
