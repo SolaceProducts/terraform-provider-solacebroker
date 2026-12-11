@@ -158,23 +158,23 @@ Licensed under BSD 2
 Copyright (c) 2019 The github.com/vmihailenco/tagparser Authors.
 Home page: https://pkg.go.dev/github.com/vmihailenco/tagparser/v2@v2.0.0
 
-golang.org/x/net-v0.62.0
+golang.org/x/net-v0.64.0
 ------------------------
 Licensed under BSD 3
 Copyright 2009 The Go Authors.
-Home page: https://pkg.go.dev/golang.org/x/net@v0.62.0
+Home page: https://pkg.go.dev/golang.org/x/net@v0.64.0
 
-golang.org/x/sys-v0.49.0
+golang.org/x/sys-v0.50.0
 ------------------------
 Licensed under BSD 3
 Copyright 2009 The Go Authors.
-Home page: https://pkg.go.dev/golang.org/x/sys@v0.49.0
+Home page: https://pkg.go.dev/golang.org/x/sys@v0.50.0
 
-golang.org/x/text-v0.43.0
+golang.org/x/text-v0.44.0
 -------------------------
 Licensed under BSD 3
 Copyright 2009 The Go Authors.
-Home page: https://pkg.go.dev/golang.org/x/text@v0.43.0
+Home page: https://pkg.go.dev/golang.org/x/text@v0.44.0
 
 google.golang.org/genproto/googleapis/rpc-v0.0.0-20260526163538-3dc84a4a5aaa
 ----------------------------------------------------------------------------
