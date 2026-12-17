@@ -20941,6 +20941,110 @@
       ],
       "type": "object"
     },
+    "MsgVpnDmrExportFilter": {
+      "properties": {
+        "msgVpnName": {
+          "description": "The name of the Message VPN.\n\nThe minimum access scope/level required to retrieve this attribute is \"vpn/read-only\".",
+          "maxLength": 32,
+          "minLength": 1,
+          "pattern": "^[^*?]+$",
+          "type": "string",
+          "x-accessLevels": {
+            "get": "vpn/read-only"
+          },
+          "x-autoDisable": [],
+          "x-deprecated": false,
+          "x-identifying": true,
+          "x-identifyingDirect": false,
+          "x-opaque": false,
+          "x-readOnlyOther": true,
+          "x-readOnlyPost": true,
+          "x-readOptional": false,
+          "x-requiredPost": false,
+          "x-requiresDisable": [],
+          "x-sensitive": false,
+          "x-type": "msgSvc_NameConfig_param",
+          "x-writeOnly": false
+        },
+        "subscriptionFilter": {
+          "description": "The topic of the Export Filter.\n\nThe minimum access scope/level required to retrieve this attribute is \"vpn/read-only\".",
+          "maxLength": 250,
+          "minLength": 1,
+          "type": "string",
+          "x-accessLevels": {
+            "get": "vpn/read-only"
+          },
+          "x-autoDisable": [],
+          "x-deprecated": false,
+          "x-identifying": true,
+          "x-identifyingDirect": true,
+          "x-opaque": false,
+          "x-readOnlyOther": true,
+          "x-readOnlyPost": false,
+          "x-readOptional": false,
+          "x-requiredPost": true,
+          "x-requiresDisable": [],
+          "x-sensitive": false,
+          "x-type": "TOPIC_NO_EXPORT_NO_SHARED_FILTER",
+          "x-writeOnly": false
+        }
+      },
+      "type": "object",
+      "x-accessLevels": {
+        "delete": "vpn/read-write",
+        "post": "vpn/read-write"
+      },
+      "x-configSyncTableTypeCreateDelete": "vpn"
+    },
+    "MsgVpnDmrExportFilterLinks": {
+      "properties": {
+        "uri": {
+          "description": "The URI of this Export Filter object.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "MsgVpnDmrExportFilterResponse": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/MsgVpnDmrExportFilter"
+        },
+        "links": {
+          "$ref": "#/definitions/MsgVpnDmrExportFilterLinks"
+        },
+        "meta": {
+          "$ref": "#/definitions/SempMeta"
+        }
+      },
+      "required": [
+        "meta"
+      ],
+      "type": "object"
+    },
+    "MsgVpnDmrExportFiltersResponse": {
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/definitions/MsgVpnDmrExportFilter"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/MsgVpnDmrExportFilterLinks"
+          },
+          "type": "array"
+        },
+        "meta": {
+          "$ref": "#/definitions/SempMeta"
+        }
+      },
+      "required": [
+        "meta"
+      ],
+      "type": "object"
+    },
     "MsgVpnEventConnectionCountThreshold": {
       "description": "The thresholds for the client connection count event of the Message VPN, relative to `maxConnectionCount`.",
       "properties": {
@@ -27078,6 +27182,10 @@
         },
         "dmrBridgesUri": {
           "description": "The URI of this Message VPN's collection of DMR Bridge objects.",
+          "type": "string"
+        },
+        "dmrExportFiltersUri": {
+          "description": "The URI of this Message VPN's collection of Export Filter objects.",
           "type": "string"
         },
         "jndiConnectionFactoriesUri": {
@@ -40649,7 +40757,7 @@
     },
     "description": "SEMP (starting in `v2`) is a RESTful API for configuring, monitoring, and administering a Solace Event Broker. This specification defines the following API:\n\n\nAPI|Base Path|Purpose\n:---|:---|:---\nConfiguration|/SEMP/v2/config|Reading and writing configuration\n\n\n\nThe following APIs are also available:\n\n\nAPI|Base Path|Purpose\n:---|:---|:---\nAction|/SEMP/v2/action|Performing actions\nMonitoring|/SEMP/v2/monitor|Querying operational state\n\n\n\nFor tutorials, architectural and protocol design documentation, and other information about the SEMP API, consult the [SEMP documentation](https://docs.solace.com/Admin/SEMP/Using-SEMP.htm) on the Solace website. The SEMP API specifications are also [available for download](https://solace.com/downloads/).\n\nIf you need additional support, please contact us at [support@solace.com](mailto:support@solace.com).",
     "title": "SEMP (Solace Element Management Protocol)",
-    "version": "10.26.8.13158"
+    "version": "10.26.12.15409"
   },
   "parameters": {
     "countQuery": {
@@ -55433,6 +55541,243 @@
           "dmrBridge"
         ],
         "x-supportedInSempDirect": true
+      }
+    },
+    "/msgVpns/{msgVpnName}/dmrExportFilters": {
+      "get": {
+        "description": "Get a list of Export Filter objects.\n\nAn Export Filter restricts which of the Message VPN's local subscriptions are advertised over external DMR links to remote clusters.\n\n\nAttribute|Identifying\n:---|:---:\nmsgVpnName|x\nsubscriptionFilter|x\n\n\n\nThe minimum access scope/level required to perform this operation is \"vpn/read-only\".\n\nThe maximum number of objects that can be returned in a single page is 100.",
+        "operationId": "getMsgVpnDmrExportFilters",
+        "parameters": [
+          {
+            "description": "The name of the Message VPN.",
+            "in": "path",
+            "name": "msgVpnName",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/countQuery"
+          },
+          {
+            "$ref": "#/parameters/cursorQuery"
+          },
+          {
+            "$ref": "#/parameters/forceFullPageQuery"
+          },
+          {
+            "$ref": "#/parameters/opaquePasswordQuery"
+          },
+          {
+            "$ref": "#/parameters/whereQuery"
+          },
+          {
+            "$ref": "#/parameters/selectQuery"
+          },
+          {
+            "$ref": "#/parameters/solSessionHeader"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "The list of Export Filter objects' attributes, and the request metadata.",
+            "schema": {
+              "$ref": "#/definitions/MsgVpnDmrExportFiltersResponse"
+            }
+          },
+          "default": {
+            "description": "The error response.",
+            "schema": {
+              "$ref": "#/definitions/SempMetaOnlyResponse"
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "summary": "Get a list of Export Filter objects.",
+        "tags": [
+          "all",
+          "msgVpn",
+          "dmrExportFilter"
+        ],
+        "x-supportedInSempDirect": false
+      },
+      "post": {
+        "description": "Create an Export Filter object. Any attribute missing from the request will be set to its default value. The creation of instances of this object are synchronized to HA mates and replication sites via config-sync.\n\nAn Export Filter restricts which of the Message VPN's local subscriptions are advertised over external DMR links to remote clusters.\n\n\nAttribute|Identifying|Const|Required|Read-Only\n:---|:---:|:---:|:---:|:---:\nmsgVpnName|x|||x\nsubscriptionFilter|x|x|x|\n\n\n\nThe minimum access scope/level required to perform this operation is \"vpn/read-write\". A different access scope/level may also be required when providing values for specific attributes.",
+        "operationId": "createMsgVpnDmrExportFilter",
+        "parameters": [
+          {
+            "description": "The name of the Message VPN.",
+            "in": "path",
+            "name": "msgVpnName",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "The Export Filter object's attributes.",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MsgVpnDmrExportFilter"
+            }
+          },
+          {
+            "$ref": "#/parameters/opaquePasswordQuery"
+          },
+          {
+            "$ref": "#/parameters/selectQuery"
+          },
+          {
+            "$ref": "#/parameters/solSessionHeader"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "The Export Filter object's attributes after being created, and the request metadata.",
+            "schema": {
+              "$ref": "#/definitions/MsgVpnDmrExportFilterResponse"
+            }
+          },
+          "default": {
+            "description": "The error response.",
+            "schema": {
+              "$ref": "#/definitions/SempMetaOnlyResponse"
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "summary": "Create an Export Filter object.",
+        "tags": [
+          "all",
+          "msgVpn",
+          "dmrExportFilter"
+        ],
+        "x-supportedInSempDirect": false
+      }
+    },
+    "/msgVpns/{msgVpnName}/dmrExportFilters/{subscriptionFilter}": {
+      "delete": {
+        "description": "Delete an Export Filter object. The deletion of instances of this object are synchronized to HA mates and replication sites via config-sync.\n\nAn Export Filter restricts which of the Message VPN's local subscriptions are advertised over external DMR links to remote clusters.\n\nThe minimum access scope/level required to perform this operation is \"vpn/read-write\".",
+        "operationId": "deleteMsgVpnDmrExportFilter",
+        "parameters": [
+          {
+            "description": "The name of the Message VPN.",
+            "in": "path",
+            "name": "msgVpnName",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "The topic of the Export Filter.",
+            "in": "path",
+            "name": "subscriptionFilter",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/solSessionHeader"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "The request metadata.",
+            "schema": {
+              "$ref": "#/definitions/SempMetaOnlyResponse"
+            }
+          },
+          "default": {
+            "description": "The error response.",
+            "schema": {
+              "$ref": "#/definitions/SempMetaOnlyResponse"
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "summary": "Delete an Export Filter object.",
+        "tags": [
+          "all",
+          "msgVpn",
+          "dmrExportFilter"
+        ],
+        "x-supportedInSempDirect": false
+      },
+      "get": {
+        "description": "Get an Export Filter object.\n\nAn Export Filter restricts which of the Message VPN's local subscriptions are advertised over external DMR links to remote clusters.\n\n\nAttribute|Identifying\n:---|:---:\nmsgVpnName|x\nsubscriptionFilter|x\n\n\n\nThe minimum access scope/level required to perform this operation is \"vpn/read-only\".",
+        "operationId": "getMsgVpnDmrExportFilter",
+        "parameters": [
+          {
+            "description": "The name of the Message VPN.",
+            "in": "path",
+            "name": "msgVpnName",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "The topic of the Export Filter.",
+            "in": "path",
+            "name": "subscriptionFilter",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "$ref": "#/parameters/opaquePasswordQuery"
+          },
+          {
+            "$ref": "#/parameters/selectQuery"
+          },
+          {
+            "$ref": "#/parameters/solSessionHeader"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "The Export Filter object's attributes, and the request metadata.",
+            "schema": {
+              "$ref": "#/definitions/MsgVpnDmrExportFilterResponse"
+            }
+          },
+          "default": {
+            "description": "The error response.",
+            "schema": {
+              "$ref": "#/definitions/SempMetaOnlyResponse"
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "summary": "Get an Export Filter object.",
+        "tags": [
+          "all",
+          "msgVpn",
+          "dmrExportFilter"
+        ],
+        "x-supportedInSempDirect": false
       }
     },
     "/msgVpns/{msgVpnName}/jndiConnectionFactories": {
